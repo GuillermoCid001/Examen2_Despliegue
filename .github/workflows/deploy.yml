@@ -8,6 +8,11 @@ on:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    
+    defaults:
+      run:
+        working-directory: ./examen2-despliegue
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -24,6 +29,7 @@ jobs:
           host: ${{ secrets.HOST }}
           username: ${{ secrets.USERNAME }}
           key: ${{ secrets.SSH_KEY }}
-          source: "dist/examen2-despliegue/browser/*"
+         
+          source: "examen2-despliegue/dist/examen2-despliegue/browser/*"
           target: "/var/www/html/examen"
-          strip_components: 3
+          strip_components: 4
